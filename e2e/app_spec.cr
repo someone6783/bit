@@ -63,6 +63,16 @@ describe "bit application" do
       unauthorized = HTTP::Client.get("#{app_url}/api/links")
       unauthorized.status_code.should eq(401)
 
+      # A method that is not an HTTP token never reaches a route, and the server keeps serving.
+      malformed = TCPSocket.open("127.0.0.1", port) do |socket|
+        socket.read_timeout = 5.seconds
+        socket << "GET/admin /api/ping HTTP/1.1\r\nHost: 127.0.0.1\r\nX-Api-Key: #{api_key}\r\n\r\n"
+        socket.flush
+        socket.gets_to_end
+      end
+      malformed.should_not contain("pong")
+      HTTP::Client.get("#{app_url}/api/ping").status_code.should eq(200)
+
       created = HTTP::Client.post("#{app_url}/api/links", headers: headers, body: {"url" => "https://example.com/e2e"}.to_json)
       created.status_code.should eq(201)
       data = JSON.parse(created.body)["data"]

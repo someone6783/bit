@@ -15,13 +15,13 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Download source
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
       - name: Refresh apt index
         run: sudo apt-get update
       - name: Install Crystal
         uses: crystal-lang/install-crystal@v1
         with:
-          crystal: 1.21.1
+          crystal: 1.22.3
       - name: Install dependencies
         run: shards install
       - name: Build application

@@ -104,7 +104,7 @@ initialized its volume does not reset an existing admin password.
 ## Use an existing Prometheus / Grafana installation
 
 Add this scrape job to a Prometheus version supporting custom `http_headers`
-(the included example uses 3.2.1):
+(the included example uses 3.17.0):
 
 ```yaml
 scrape_configs:

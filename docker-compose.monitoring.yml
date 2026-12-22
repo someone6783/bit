@@ -1,7 +1,7 @@
 # Use alongside docker-compose.yml; see docs/GRAFANA.md.
 services:
   prometheus:
-    image: prom/prometheus:v3.2.1
+    image: prom/prometheus:v3.17.0
     command:
       - --config.file=/etc/prometheus/prometheus.yml
       - --storage.tsdb.path=/prometheus
@@ -16,7 +16,7 @@ services:
       - app
 
   grafana:
-    image: grafana/grafana:11.6.16
+    image: grafana/grafana:13.4.0
     environment:
       GF_SECURITY_ADMIN_USER: admin
       GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_ADMIN_PASSWORD:?Set GRAFANA_ADMIN_PASSWORD}
