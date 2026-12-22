@@ -1,4 +1,4 @@
-FROM crystallang/crystal:1.21.1-alpine AS build
+FROM crystallang/crystal:1.22.3-alpine AS build
 
 ENV ENV=production
 WORKDIR /usr/src/app
@@ -12,7 +12,8 @@ COPY . .
 RUN shards install --production
 RUN shards build --release --no-debug --progress --stats
 
-FROM alpine:3.22 AS runtime
+# Keep in step with the Alpine release inside the crystal image, which the binary links against.
+FROM alpine:3.24 AS runtime
 
 ENV ENV=production
 WORKDIR /usr/src/app

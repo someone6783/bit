@@ -12,7 +12,7 @@ Options:
 ## Local Development
 
 ### Requirements
-- Crystal 1.21.1+
+- Crystal 1.22.3+
 - Shards package manager
 - SQLite3
 

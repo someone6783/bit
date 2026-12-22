@@ -30,6 +30,6 @@ development_dependencies:
     github: kemalcr/spec-kemal
     version: 1.3.0
 
-crystal: ">= 1.21.1"
+crystal: ">= 1.22.3"
 
 license: MIT
